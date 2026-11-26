@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Html5QrcodeScanner } from 'html5-qrcode'
 import api from '../services/api'
 
 function AdminVerification() {
+  const navigate = useNavigate()
+
   const [ticketId, setTicketId] = useState('')
-  const [scannedCode, setScannedCode] = useState('')
   const [result, setResult] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -24,7 +26,6 @@ function AdminVerification() {
       (decodedText) => {
         const ticketIdFromUrl = decodedText.split('/').pop()
 
-        setScannedCode(decodedText)
         setTicketId(ticketIdFromUrl)
 
         scanner.clear().catch(console.error)
@@ -36,6 +37,12 @@ function AdminVerification() {
       scanner.clear().catch(() => {})
     }
   }, [])
+
+  // Admin logout
+  const handleLogout = () => {
+    localStorage.removeItem('adminToken')
+    navigate('/admin', { replace: true })
+  }
 
   // Verify ticket using the backend
   const handleVerifyTicket = async (e) => {
@@ -83,9 +90,22 @@ function AdminVerification() {
   return (
     <section className="verification-section">
       <div className="verification-container">
-        <span className="verification-tag">EVENTLY ADMIN</span>
 
-        <h1>Ticket Verification</h1>
+        {/* Admin Header */}
+        <div className="verification-header">
+          <div>
+            <span className="verification-tag">EVENTLY ADMIN</span>
+            <h1>Ticket Verification</h1>
+          </div>
+
+          <button
+            type="button"
+            className="admin-logout-btn"
+            onClick={handleLogout}
+          >
+            Logout
+          </button>
+        </div>
 
         <p>
           Scan a customer's QR code or enter their ticket ID
@@ -169,6 +189,7 @@ function AdminVerification() {
             </div>
           </div>
         )}
+
       </div>
     </section>
   )

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
+import { Routes, Route, Navigate, useNavigate } from 'react-router-dom'
 import './App.css'
 import AdminLogin from './components/AdminLogin'
-import api from './services/api'
 import AdminVerification from './components/AdminVerification'
+import api from './services/api'
 
 const demoEvents = [
   {
@@ -31,15 +32,12 @@ const demoEvents = [
   },
 ]
 
-function App() {
+function HomePage() {
   const [selectedEvent, setSelectedEvent] = useState(null)
+  const [menuOpen, setMenuOpen] = useState(false)
   const [ticketQuantity, setTicketQuantity] = useState(1)
   const [showCheckout, setShowCheckout] = useState(false)
- const [showAdmin, setShowAdmin] = useState(false)
-const [showAdminLogin, setShowAdminLogin] = useState(false)
-const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(
-  Boolean(localStorage.getItem('adminToken'))
-)
+
   const [customerDetails, setCustomerDetails] = useState({
     fullName: '',
     email: '',
@@ -154,420 +152,510 @@ const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(
 
   return (
     <div className="app">
+
       {/* Navigation */}
-      <nav className="navbar">
-        <button
-          className="logo"
-          onClick={() => setShowAdmin(false)}
-        >
-          Event<span>ly.</span>
-        </button>
+      {/* Navigation */}
+<nav className="navbar">
+  <a className="logo" href="/" onClick={() => setMenuOpen(false)}>
+    Event<span>ly.</span>
+  </a>
 
-        <div className="nav-links">
-          <button onClick={() => setShowAdmin(false)}>Home</button>
+  <button
+    className="menu-toggle"
+    onClick={() => setMenuOpen(!menuOpen)}
+    aria-label="Toggle navigation menu"
+    aria-expanded={menuOpen}
+  >
+    {menuOpen ? '✕' : '☰'}
+  </button>
 
-          {!showAdmin && (
-            <>
-              <a href="#events">Explore Events</a>
-              <a href="#about">About Us</a>
-            </>
-          )}
+  <div className={`nav-links ${menuOpen ? 'nav-links-open' : ''}`}>
+    <a href="/" onClick={() => setMenuOpen(false)}>
+      Home
+    </a>
+
+    <a href="#events" onClick={() => setMenuOpen(false)}>
+      Explore Events
+    </a>
+
+    <a href="#how-it-works" onClick={() => setMenuOpen(false)}>
+      How It Works
+    </a>
+
+    <a href="#about" onClick={() => setMenuOpen(false)}>
+      About Us
+    </a>
+  </div>
+</nav>
+
+      {/* Hero Section */}
+      <section className="hero-section">
+        <div className="hero-content">
+          <span className="hero-tag">
+            YOUR NEXT EXPERIENCE STARTS HERE
+          </span>
+
+          <h1>
+            Discover Events.
+            <br />
+            <span>Make Memories.</span>
+          </h1>
+
+          <p>
+            Find exciting events happening around you.
+            Discover new experiences and book your tickets
+            in just a few clicks.
+          </p>
+
+          <div className="hero-buttons">
+            <a href="#events" className="explore-btn">
+              Explore Events →
+            </a>
+
+            <a href="#how-it-works" className="how-btn">
+              How It Works
+            </a>
+          </div>
+
+          <div className="hero-stats">
+            <div>
+              <h3>500+</h3>
+              <span>Events</span>
+            </div>
+
+            <div>
+              <h3>10K+</h3>
+              <span>Happy Attendees</span>
+            </div>
+
+            <div>
+              <h3>50+</h3>
+              <span>Organizers</span>
+            </div>
+          </div>
         </div>
 
-        <div className="nav-actions">
-          <button
-           className="login-btn"
-                       
-          onClick={() => {
-  setShowAdmin(true)
-  setShowAdminLogin(!isAdminLoggedIn)
-}}>
-  Admin
-     
-          </button>
-
-          {!showAdmin && (
-            <button className="create-btn">
-              Create Account
-            </button>
-          )}
-
-         {showAdmin && (
-  <>
-    {isAdminLoggedIn && (
-      <button
-        className="create-btn"
-        onClick={() => {
-          localStorage.removeItem('adminToken')
-          setIsAdminLoggedIn(false)
-          setShowAdmin(false)
-          setShowAdminLogin(false)
-        }}
-      >
-        Logout
-      </button>
-    )}
-
-    <button
-      className="create-btn"
-      onClick={() => {
-        setShowAdmin(false)
-        setShowAdminLogin(false)
-      }}
-    >
-      Back to Website
-    </button>
-  </>
-)}
+        <div className="hero-image">
+          <div className="image-overlay">
+            <span>UPCOMING EXPERIENCE</span>
+            <h2>Make Every Moment Count.</h2>
+          </div>
         </div>
-      </nav>
+      </section>
 
-      {showAdmin ? (
-  showAdminLogin ? (
-    <AdminLogin
-      onLoginSuccess={() => {
-        setIsAdminLoggedIn(true)
-        setShowAdminLogin(false)
-      }}
-    />
-  ) : isAdminLoggedIn ? (
-    <AdminVerification />
-  ) : (
-    <AdminLogin
-      onLoginSuccess={() => {
-        setIsAdminLoggedIn(true)
-        setShowAdminLogin(false)
-      }}
-    />
-  )
-) : (
-        <>
-          {/* Hero Section */}
-          <section className="hero-section">
-            <div className="hero-content">
-              <span className="hero-tag">
-                YOUR NEXT EXPERIENCE STARTS HERE
-              </span>
+      {/* Featured Events */}
+      <section className="events-section" id="events">
+        <div className="section-heading">
+          <div>
+            <span className="section-tag">
+              DON'T MISS OUT
+            </span>
 
-              <h1>
-                Discover Events.
-                <br />
-                <span>Make Memories.</span>
-              </h1>
+            <h2>Featured Events</h2>
 
-              <p>
-                Find exciting events happening around you.
-                Discover new experiences and book your tickets
-                in just a few clicks.
-              </p>
+            <p>Discover experiences worth remembering.</p>
+          </div>
 
-              <div className="hero-buttons">
-                <a href="#events" className="explore-btn">
-                  Explore Events →
-                </a>
+          <a href="#events" className="view-all">
+            Explore all events →
+          </a>
+        </div>
 
-                <button className="how-btn">
-                  How It Works
-                </button>
-              </div>
+        {loading && (
+          <p className="event-message">Loading events...</p>
+        )}
 
-              <div className="hero-stats">
-                <div>
-                  <h3>500+</h3>
-                  <span>Events</span>
-                </div>
+        {!loading && error && (
+          <p className="event-message">{error}</p>
+        )}
 
-                <div>
-                  <h3>10K+</h3>
-                  <span>Happy Attendees</span>
-                </div>
+        {!loading && events.length === 0 && !error && (
+          <p className="event-message">
+            No events available at the moment. Check back soon!
+          </p>
+        )}
 
-                <div>
-                  <h3>50+</h3>
-                  <span>Organizers</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="hero-image">
-              <div className="image-overlay">
-                <span>UPCOMING EXPERIENCE</span>
-                <h2>Make Every Moment Count.</h2>
-              </div>
-            </div>
-          </section>
-
-          {/* Featured Events */}
-          <section className="events-section" id="events">
-            <div className="section-heading">
-              <div>
-                <span className="section-tag">
-                  DON'T MISS OUT
-                </span>
-                <h2>Featured Events</h2>
-                <p>Discover experiences worth remembering.</p>
-              </div>
-
-              <a href="#events" className="view-all">
-                Explore all events →
-              </a>
-            </div>
-
-            {loading && (
-              <p className="event-message">Loading events...</p>
-            )}
-
-            {!loading && error && (
-              <p className="event-message">{error}</p>
-            )}
-
-            {!loading && events.length === 0 && !error && (
-              <p className="event-message">
-                No events available at the moment. Check back soon!
-              </p>
-            )}
-
-            {!loading && events.length > 0 && (
-              <div className="events-grid">
-                {events.slice(0, 3).map((event) => (
-                  <article
-                    className="event-card"
-                    key={event._id || event.id}
-                  >
-                    <div className="event-card-image">
-                      <span className="event-date">
-                        {formatDate(event.date)}
-                      </span>
-
-                      <span className="event-image-label">
-                        EVENTLY EXPERIENCE
-                      </span>
-                    </div>
-
-                    <div className="event-card-content">
-                      <h3>{event.name}</h3>
-
-                      <p className="event-location">
-                        📍 {event.location}
-                      </p>
-
-                      <p className="event-description">
-                        {event.description}
-                      </p>
-
-                      <div className="event-card-bottom">
-                        <strong>{formatPrice(event.price)}</strong>
-
-                        <button
-                          className="book-btn"
-                          onClick={() => {
-                            setSelectedEvent(event)
-                            setTicketQuantity(1)
-                            setShowCheckout(false)
-                            setPaymentError('')
-                          }}
-                        >
-                          Get Ticket →
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
-
-          {/* Booking Modal */}
-          {selectedEvent && (
-            <div className="modal-overlay" onClick={closeModal}>
-              <div
-                className="event-modal"
-                onClick={(e) => e.stopPropagation()}
+        {!loading && events.length > 0 && (
+          <div className="events-grid">
+            {events.slice(0, 3).map((event) => (
+              <article
+                className="event-card"
+                key={event._id || event.id}
               >
-                <button
-                  className="modal-close"
-                  onClick={closeModal}
-                  aria-label="Close modal"
-                >
-                  ×
-                </button>
+                <div className="event-card-image">
+                  <span className="event-date">
+                    {formatDate(event.date)}
+                  </span>
 
-                {!showCheckout ? (
-                  <>
-                    <span className="modal-tag">EVENT DETAILS</span>
+                  <span className="event-image-label">
+                    EVENTLY EXPERIENCE
+                  </span>
+                </div>
 
-                    <h2>{selectedEvent.name}</h2>
+                <div className="event-card-content">
+                  <h3>{event.name}</h3>
 
-                    <p className="modal-description">
-                      {selectedEvent.description}
-                    </p>
+                  <p className="event-location">
+                    📍 {event.location}
+                  </p>
 
-                    <div className="modal-info">
-                      <div>
-                        <span>Date</span>
-                        <strong>{formatDate(selectedEvent.date)}</strong>
-                      </div>
+                  <p className="event-description">
+                    {event.description}
+                  </p>
 
-                      <div>
-                        <span>Location</span>
-                        <strong>{selectedEvent.location}</strong>
-                      </div>
-
-                      <div>
-                        <span>Price per ticket</span>
-                        <strong>{formatPrice(selectedEvent.price)}</strong>
-                      </div>
-                    </div>
-
-                    <div className="ticket-quantity">
-                      <div>
-                        <h3>Select Tickets</h3>
-                        <p>Choose how many tickets you need.</p>
-                      </div>
-
-                      <div className="quantity-controls">
-                        <button
-                          onClick={() =>
-                            setTicketQuantity((previous) =>
-                              Math.max(1, previous - 1)
-                            )
-                          }
-                          disabled={ticketQuantity <= 1}
-                          aria-label="Decrease ticket quantity"
-                        >
-                          −
-                        </button>
-
-                        <span>{ticketQuantity}</span>
-
-                        <button
-                          onClick={() =>
-                            setTicketQuantity((previous) =>
-                              Math.min(10, previous + 1)
-                            )
-                          }
-                          disabled={ticketQuantity >= 10}
-                          aria-label="Increase ticket quantity"
-                        >
-                          +
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="booking-total">
-                      <span>Total Amount</span>
-
-                      <strong>
-                        {formatPrice(selectedEvent.price * ticketQuantity)}
-                      </strong>
-                    </div>
+                  <div className="event-card-bottom">
+                    <strong>{formatPrice(event.price)}</strong>
 
                     <button
-                      className="modal-book-btn"
-                      onClick={() => setShowCheckout(true)}
-                    >
-                      Proceed to Booking →
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <span className="modal-tag">SECURE CHECKOUT</span>
-
-                    <h2>Complete Your Booking</h2>
-
-                    <p className="modal-description">
-                      Enter your details to continue with your ticket booking.
-                    </p>
-
-                    <div className="checkout-event-summary">
-                      <h3>{selectedEvent.name}</h3>
-                      <p>{formatDate(selectedEvent.date)}</p>
-                      <p>{selectedEvent.location}</p>
-
-                      <div className="checkout-summary-bottom">
-                        <span>{ticketQuantity} ticket(s)</span>
-
-                        <strong>
-                          {formatPrice(selectedEvent.price * ticketQuantity)}
-                        </strong>
-                      </div>
-                    </div>
-
-                    <form
-                      className="checkout-form"
-                      onSubmit={handleCheckoutSubmit}
-                    >
-                      <label htmlFor="fullName">Full Name</label>
-
-                      <input
-                        type="text"
-                        id="fullName"
-                        name="fullName"
-                        placeholder="Enter your full name"
-                        value={customerDetails.fullName}
-                        onChange={handleCustomerChange}
-                        required
-                      />
-
-                      <label htmlFor="email">Email Address</label>
-
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="Enter your email address"
-                        value={customerDetails.email}
-                        onChange={handleCustomerChange}
-                        required
-                      />
-
-                      <label htmlFor="phone">Phone Number</label>
-
-                      <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        placeholder="Enter your phone number"
-                        value={customerDetails.phone}
-                        onChange={handleCustomerChange}
-                        required
-                      />
-
-                      {paymentError && (
-                        <p className="payment-error">
-                          {paymentError}
-                        </p>
-                      )}
-
-                      <button
-                        type="submit"
-                        className="modal-book-btn"
-                        disabled={isPaying}
-                      >
-                        {isPaying
-                          ? 'Connecting to Paystack...'
-                          : 'Continue to Payment →'}
-                      </button>
-                    </form>
-
-                    <button
-                      className="back-to-event"
+                      className="book-btn"
                       onClick={() => {
+                        setSelectedEvent(event)
+                        setTicketQuantity(1)
                         setShowCheckout(false)
                         setPaymentError('')
                       }}
-                      disabled={isPaying}
                     >
-                      ← Back to event details
+                      Get Ticket →
                     </button>
-                  </>
-                )}
-              </div>
-            </div>
-          )}
-        </>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* How It Works */}
+      <section className="how-it-works" id="how-it-works">
+        <div className="section-heading">
+          <div>
+            <span className="section-tag">THREE SIMPLE STEPS</span>
+            <h2>How It Works</h2>
+            <p>Getting your next event ticket has never been easier.</p>
+          </div>
+        </div>
+
+        <div className="steps-container">
+          <div className="step-card">
+            <div className="step-number">01</div>
+            <h3>Discover Events</h3>
+            <p>
+              Browse exciting events and find the perfect experience
+              for you.
+            </p>
+          </div>
+
+          <div className="step-card">
+            <div className="step-number">02</div>
+            <h3>Book Your Ticket</h3>
+            <p>
+              Choose your preferred event, select your ticket and
+              enter your details.
+            </p>
+          </div>
+
+          <div className="step-card">
+            <div className="step-number">03</div>
+            <h3>Make Payment</h3>
+            <p>
+              Complete your payment securely and receive your ticket
+              confirmation.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* About Us */}
+      <section className="about-section" id="about">
+        <div className="about-content">
+          <span className="section-tag">ABOUT EVENTLY</span>
+
+          <h2>Making Every Event an Experience to Remember.</h2>
+
+          <p>
+            Evently makes discovering and booking events simple.
+            Whether you are looking for concerts, festivals or
+            exciting social gatherings, we help you find experiences
+            worth being part of.
+          </p>
+
+          <p>
+            From discovering an event to completing your booking,
+            our goal is to make the process smooth, convenient and
+            enjoyable.
+          </p>
+
+          <a href="#events" className="explore-btn">
+            Find Your Next Event →
+          </a>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="footer">
+        <div className="footer-content">
+          <div className="footer-brand">
+            <a className="logo" href="/">
+              Event<span>ly.</span>
+            </a>
+
+            <p>
+              Discover exciting events. Book your tickets.
+              Make unforgettable memories.
+            </p>
+          </div>
+
+          <div className="footer-links">
+            <h3>Quick Links</h3>
+            <a href="/">Home</a>
+            <a href="#events">Explore Events</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#about">About Us</a>
+          </div>
+
+          <div className="footer-links">
+            <h3>Get Started</h3>
+            <a href="#events">Find Events</a>
+            <a href="#how-it-works">How to Book</a>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <p>© {new Date().getFullYear()} Evently. All rights reserved.</p>
+          <p>Made for unforgettable experiences.</p>
+        </div>
+      </footer>
+
+      {/* Booking Modal */}
+      {selectedEvent && (
+        <div className="modal-overlay" onClick={closeModal}>
+          <div
+            className="event-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="modal-close"
+              onClick={closeModal}
+              aria-label="Close modal"
+            >
+              ×
+            </button>
+
+            {!showCheckout ? (
+              <>
+                <span className="modal-tag">EVENT DETAILS</span>
+
+                <h2>{selectedEvent.name}</h2>
+
+                <p className="modal-description">
+                  {selectedEvent.description}
+                </p>
+
+                <div className="modal-info">
+                  <div>
+                    <span>Date</span>
+                    <strong>{formatDate(selectedEvent.date)}</strong>
+                  </div>
+
+                  <div>
+                    <span>Location</span>
+                    <strong>{selectedEvent.location}</strong>
+                  </div>
+
+                  <div>
+                    <span>Price per ticket</span>
+                    <strong>{formatPrice(selectedEvent.price)}</strong>
+                  </div>
+                </div>
+
+                <div className="ticket-quantity">
+                  <div>
+                    <h3>Select Tickets</h3>
+                    <p>Choose how many tickets you need.</p>
+                  </div>
+
+                  <div className="quantity-controls">
+                    <button
+                      onClick={() =>
+                        setTicketQuantity((previous) =>
+                          Math.max(1, previous - 1)
+                        )
+                      }
+                      disabled={ticketQuantity <= 1}
+                      aria-label="Decrease ticket quantity"
+                    >
+                      −
+                    </button>
+
+                    <span>{ticketQuantity}</span>
+
+                    <button
+                      onClick={() =>
+                        setTicketQuantity((previous) =>
+                          Math.min(10, previous + 1)
+                        )
+                      }
+                      disabled={ticketQuantity >= 10}
+                      aria-label="Increase ticket quantity"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                <div className="booking-total">
+                  <span>Total Amount</span>
+
+                  <strong>
+                    {formatPrice(selectedEvent.price * ticketQuantity)}
+                  </strong>
+                </div>
+
+                <button
+                  className="modal-book-btn"
+                  onClick={() => setShowCheckout(true)}
+                >
+                  Proceed to Booking →
+                </button>
+              </>
+            ) : (
+              <>
+                <span className="modal-tag">SECURE CHECKOUT</span>
+
+                <h2>Complete Your Booking</h2>
+
+                <p className="modal-description">
+                  Enter your details to continue with your ticket booking.
+                </p>
+
+                <div className="checkout-event-summary">
+                  <h3>{selectedEvent.name}</h3>
+                  <p>{formatDate(selectedEvent.date)}</p>
+                  <p>{selectedEvent.location}</p>
+
+                  <div className="checkout-summary-bottom">
+                    <span>{ticketQuantity} ticket(s)</span>
+
+                    <strong>
+                      {formatPrice(selectedEvent.price * ticketQuantity)}
+                    </strong>
+                  </div>
+                </div>
+
+                <form
+                  className="checkout-form"
+                  onSubmit={handleCheckoutSubmit}
+                >
+                  <label htmlFor="fullName">Full Name</label>
+
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Enter your full name"
+                    value={customerDetails.fullName}
+                    onChange={handleCustomerChange}
+                    required
+                  />
+
+                  <label htmlFor="email">Email Address</label>
+
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    value={customerDetails.email}
+                    onChange={handleCustomerChange}
+                    required
+                  />
+
+                  <label htmlFor="phone">Phone Number</label>
+
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter your phone number"
+                    value={customerDetails.phone}
+                    onChange={handleCustomerChange}
+                    required
+                  />
+
+                  {paymentError && (
+                    <p className="payment-error">
+                      {paymentError}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="modal-book-btn"
+                    disabled={isPaying}
+                  >
+                    {isPaying
+                      ? 'Connecting to Paystack...'
+                      : 'Continue to Payment →'}
+                  </button>
+                </form>
+
+                <button
+                  className="back-to-event"
+                  onClick={() => {
+                    setShowCheckout(false)
+                    setPaymentError('')
+                  }}
+                  disabled={isPaying}
+                >
+                  ← Back to event details
+                </button>
+              </>
+            )}
+          </div>
+        </div>
       )}
     </div>
+  )
+}
+
+function AdminLoginPage() {
+  const navigate = useNavigate()
+
+  return (
+    <AdminLogin
+      onLoginSuccess={() => navigate('/admin/verify', { replace: true })}
+    />
+  )
+}
+
+function ProtectedRoute({ children }) {
+  const token = localStorage.getItem('adminToken')
+
+  if (!token) {
+    return <Navigate to="/admin" replace />
+  }
+
+  return children
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+
+      <Route path="/admin" element={<AdminLoginPage />} />
+
+      <Route
+        path="/admin/verify"
+        element={
+          <ProtectedRoute>
+            <AdminVerification />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }
 
