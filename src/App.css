@@ -1503,3 +1503,122 @@ button {
     border-bottom: none;
   }
 }
+
+/* ==============================
+   ADD NEW EVENT FORM
+============================== */
+
+.add-event-section {
+  background: #ffffff;
+  padding: 30px;
+  margin-top: 35px;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.add-event-section h2 {
+  color: #172033;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.add-event-section > p {
+  color: #687386;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.add-event-section form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.add-event-section input,
+.add-event-section textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce1eb;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: #172033;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-event-section input:focus,
+.add-event-section textarea:focus {
+  border-color: #3155c8;
+  box-shadow: 0 0 0 3px rgba(49, 85, 200, 0.1);
+}
+
+.add-event-section textarea {
+  grid-column: 1 / -1;
+  min-height: 120px;
+  resize: vertical;
+}
+
+.add-event-section button {
+  grid-column: 1 / -1;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #3155c8;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.add-event-section button:hover:not(:disabled) {
+  background: #2443a5;
+}
+
+.add-event-section button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Success and Error Messages */
+
+.add-event-section .success-message {
+  background: #e8f8ef;
+  color: #16834e;
+  padding: 13px;
+  border-radius: 8px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.add-event-section .error-message {
+  background: #fff0f0;
+  color: #c62828;
+  padding: 13px;
+  border-radius: 8px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+  .add-event-section {
+    padding: 22px 18px;
+  }
+
+  .add-event-section h2 {
+    font-size: 22px;
+  }
+
+  .add-event-section form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .add-event-section textarea,
+  .add-event-section button {
+    grid-column: auto;
+  }
+}

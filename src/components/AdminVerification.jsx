@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Html5QrcodeScanner } from 'html5-qrcode'
+import AddEvent from './AddEvent'
 import api from '../services/api'
 
 function AdminVerification() {
@@ -28,7 +29,7 @@ function AdminVerification() {
 
         setTicketId(ticketIdFromUrl)
 
-        scanner.clear().catch(console.error)
+        scanner.clear().catch(() => {})
       },
       () => {}
     )
@@ -75,8 +76,6 @@ function AdminVerification() {
 
       setResult(response.data)
     } catch (err) {
-      console.error('Ticket verification failed:', err)
-
       setError(
         err.response?.data?.message ||
         err.message ||
@@ -95,7 +94,7 @@ function AdminVerification() {
         <div className="verification-header">
           <div>
             <span className="verification-tag">EVENTLY ADMIN</span>
-            <h1>Ticket Verification</h1>
+            <h1>Admin Dashboard</h1>
           </div>
 
           <button
@@ -107,88 +106,96 @@ function AdminVerification() {
           </button>
         </div>
 
-        <p>
-          Scan a customer's QR code or enter their ticket ID
-          to verify their entry.
-        </p>
+        {/* Ticket Verification */}
+        <div className="ticket-verification-section">
+          <h2>Ticket Verification</h2>
 
-        {/* QR Scanner */}
-        <div className="scanner-card">
-          <h2>Scan QR Code</h2>
-          <div id="qr-reader"></div>
-        </div>
+          <p>
+            Scan a customer's QR code or enter their ticket ID
+            to verify their entry.
+          </p>
 
-        {/* Manual Ticket Verification */}
-        <div className="manual-verification">
-          <h2>Enter Ticket ID</h2>
-
-          <form onSubmit={handleVerifyTicket}>
-            <input
-              type="text"
-              placeholder="Enter ticket ID"
-              value={ticketId}
-              onChange={(e) => setTicketId(e.target.value)}
-            />
-
-            <button type="submit" disabled={loading}>
-              {loading ? 'Verifying...' : 'Verify Ticket'}
-            </button>
-          </form>
-        </div>
-
-        {/* Verification Error */}
-        {error && (
-          <div className="verification-error">
-            {error}
+          {/* QR Scanner */}
+          <div className="scanner-card">
+            <h2>Scan QR Code</h2>
+            <div id="qr-reader"></div>
           </div>
-        )}
 
-        {/* Verification Result */}
-        {result && (
-          <div className="verification-result">
-            <div className="verification-success-header">
-              <span className="verification-check">✓</span>
+          {/* Manual Ticket Verification */}
+          <div className="manual-verification">
+            <h2>Enter Ticket ID</h2>
 
-              <div>
-                <h2>Valid Ticket</h2>
-                <p>Ticket successfully verified.</p>
+            <form onSubmit={handleVerifyTicket}>
+              <input
+                type="text"
+                placeholder="Enter ticket ID"
+                value={ticketId}
+                onChange={(e) => setTicketId(e.target.value)}
+              />
+
+              <button type="submit" disabled={loading}>
+                {loading ? 'Verifying...' : 'Verify Ticket'}
+              </button>
+            </form>
+          </div>
+
+          {/* Verification Error */}
+          {error && (
+            <div className="verification-error">
+              {error}
+            </div>
+          )}
+
+          {/* Verification Result */}
+          {result && (
+            <div className="verification-result">
+              <div className="verification-success-header">
+                <span className="verification-check">✓</span>
+
+                <div>
+                  <h2>Valid Ticket</h2>
+                  <p>Ticket successfully verified.</p>
+                </div>
+              </div>
+
+              <div className="verification-details">
+                <div>
+                  <span>Attendee Email</span>
+                  <strong>{result.data?.email || 'N/A'}</strong>
+                </div>
+
+                <div>
+                  <span>Event Name</span>
+                  <strong>{result.data?.eventName || 'N/A'}</strong>
+                </div>
+
+                <div>
+                  <span>Ticket ID</span>
+                  <strong>{result.data?.ticketId || 'N/A'}</strong>
+                </div>
+
+                <div>
+                  <span>Payment Date</span>
+                  <strong>
+                    {result.data?.paidAt
+                      ? new Date(result.data.paidAt).toLocaleString()
+                      : 'N/A'}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Entry Status</span>
+                  <strong className="ticket-used">
+                    {result.data?.isUsed ? 'Already Used' : 'Not Used'}
+                  </strong>
+                </div>
               </div>
             </div>
+          )}
+        </div>
 
-            <div className="verification-details">
-              <div>
-                <span>Attendee Email</span>
-                <strong>{result.data?.email || 'N/A'}</strong>
-              </div>
-
-              <div>
-                <span>Event Name</span>
-                <strong>{result.data?.eventName || 'N/A'}</strong>
-              </div>
-
-              <div>
-                <span>Ticket ID</span>
-                <strong>{result.data?.ticketId || 'N/A'}</strong>
-              </div>
-
-              <div>
-                <span>Payment Date</span>
-                <strong>
-                  {result.data?.paidAt
-                    ? new Date(result.data.paidAt).toLocaleString()
-                    : 'N/A'}
-                </strong>
-              </div>
-
-              <div>
-                <span>Entry Status</span>
-                <strong className="ticket-used">
-                  {result.data?.isUsed ? 'Already Used' : 'Not Used'}
-                </strong>
-              </div>
-            </div>
-          </div>
-        )}
+        {/* Add New Event */}
+        <AddEvent />
 
       </div>
     </section>
