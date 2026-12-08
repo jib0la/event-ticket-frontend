@@ -293,7 +293,41 @@ button {
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(135deg, #635bff, #29235e);
+}
+
+.event-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.event-date,
+.event-image-label {
+  position: relative;
+  z-index: 1;
+}
+
+.event-date {
+  background: white;
+  color: #172033;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.event-image-label {
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
 }
 
 .event-date {

@@ -10,6 +10,7 @@ function AddEvent() {
     description: '',
   })
 
+  const [image, setImage] = useState(null)
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
@@ -21,6 +22,12 @@ function AddEvent() {
       ...formData,
       [name]: value,
     })
+  }
+
+  function handleImageChange(e) {
+    const selectedImage = e.target.files[0]
+
+    setImage(selectedImage || null)
   }
 
   async function handleSubmit(e) {
@@ -37,7 +44,21 @@ function AddEvent() {
         throw new Error('Please log in again.')
       }
 
-      await api.post('/events', formData, {
+      if (!image) {
+        throw new Error('Please select an event image.')
+      }
+
+      // Create FormData to send text and image together.
+      const eventData = new FormData()
+
+      eventData.append('name', formData.name)
+      eventData.append('date', formData.date)
+      eventData.append('location', formData.location)
+      eventData.append('price', formData.price)
+      eventData.append('description', formData.description)
+      eventData.append('image', image)
+
+      await api.post('/events', eventData, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -52,6 +73,10 @@ function AddEvent() {
         price: '',
         description: '',
       })
+
+      setImage(null)
+
+      e.target.reset()
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -112,6 +137,21 @@ function AddEvent() {
           onChange={handleChange}
           required
         />
+
+        <label htmlFor="event-image">Upload Event Image</label>
+
+        <input
+          type="file"
+          id="event-image"
+          name="image"
+          accept="image/*"
+          onChange={handleImageChange}
+          required
+        />
+
+        {image && (
+          <p>Selected image: {image.name}</p>
+        )}
 
         <button type="submit" disabled={loading}>
           {loading ? 'Adding Event...' : 'Add Event'}

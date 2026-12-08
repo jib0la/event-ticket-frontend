@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Routes, Route, Navigate, useNavigate } from 'react-router-dom'
 import './App.css'
 import AdminLogin from './components/AdminLogin'
-import AdminVerification from './components/AdminVerification'
+import AdminLayout from './components/admin/AdminLayout'
 import api from './services/api'
 
 const demoEvents = [
@@ -282,15 +282,23 @@ function HomePage() {
                 className="event-card"
                 key={event._id || event.id}
               >
-                <div className="event-card-image">
-                  <span className="event-date">
-                    {formatDate(event.date)}
-                  </span>
+               <div className="event-card-image">
+  {event.imageUrl && (
+    <img
+      src={event.imageUrl}
+      alt={event.name}
+      className="event-image"
+    />
+  )}
 
-                  <span className="event-image-label">
-                    EVENTLY EXPERIENCE
-                  </span>
-                </div>
+  <span className="event-date">
+    {formatDate(event.date)}
+  </span>
+
+  <span className="event-image-label">
+    EVENTLY EXPERIENCE
+  </span>
+</div>
 
                 <div className="event-card-content">
                   <h3>{event.name}</h3>
@@ -645,14 +653,14 @@ function App() {
 
       <Route path="/admin" element={<AdminLoginPage />} />
 
-      <Route
-        path="/admin/verify"
-        element={
-          <ProtectedRoute>
-            <AdminVerification />
-          </ProtectedRoute>
-        }
-      />
+     <Route
+  path="/admin/verify"
+  element={
+    <ProtectedRoute>
+      <AdminLayout />
+    </ProtectedRoute>
+  }
+/>
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

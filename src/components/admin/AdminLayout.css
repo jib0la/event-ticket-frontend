@@ -1,0 +1,513 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+/* Sidebar */
+.admin-sidebar {
+  width: 250px;
+  background: #1e1b4b;
+  color: white;
+  padding: 30px 20px;
+  flex-shrink: 0;
+}
+
+.admin-sidebar h2 {
+  margin-bottom: 40px;
+  font-size: 25px;
+}
+
+.admin-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-sidebar button {
+  background: transparent;
+  color: #d1d5db;
+  border: none;
+  padding: 14px;
+  text-align: left;
+  font-size: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-sidebar button:hover {
+  background: #3730a3;
+  color: white;
+}
+
+/* Main Area */
+.admin-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Header */
+.admin-header {
+  height: 80px;
+  background: white;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.admin-header h2 {
+  font-size: 21px;
+  color: #1e1b4b;
+}
+
+.admin-header button {
+  background: #635bff;
+  color: white;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+/* Content */
+.admin-content {
+  padding: 30px;
+}
+
+.admin-content h1 {
+  color: #1e1b4b;
+  margin-bottom: 10px;
+}
+
+.admin-content p {
+  color: #6b7280;
+}
+
+.admin-sidebar button.active {
+  background: #635bff;
+  color: white;
+  font-weight: 600;
+}
+
+.admin-sidebar button:hover {
+  background: #3730a3;
+  color: white;
+}
+
+.admin-sidebar button.active:hover {
+  background: #635bff;
+}
+
+/* Dashboard Overview */
+
+.dashboard-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.dashboard-welcome h1 {
+  color: #1e1b4b;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.dashboard-welcome p {
+  color: #6b7280;
+}
+
+/* Statistics Cards */
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eee;
+}
+
+.stat-card h3 {
+  color: #6b7280;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.stat-card p {
+  color: #1e1b4b;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+/* Recent Events */
+
+.recent-events {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.recent-events h2 {
+  color: #1e1b4b;
+  margin-bottom: 20px;
+}
+
+.recent-event-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid #eee;
+  gap: 15px;
+}
+
+.recent-event-card:last-child {
+  border-bottom: none;
+}
+
+.recent-event-card h3 {
+  color: #1e1b4b;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.recent-event-card p {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.recent-event-card strong {
+  color: #635bff;
+}
+
+/* Responsive Dashboard */
+
+@media (max-width: 768px) {
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .recent-event-card {
+    align-items: flex-start;
+  }
+}
+
+/* Recent Event Images */
+
+.recent-event-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.recent-event-image {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.recent-events-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.recent-events-header h2 {
+  margin-bottom: 0;
+}
+
+.recent-events-header button {
+  background: #635bff;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.recent-events-header button:hover {
+  background: #4f46e5;
+}
+
+/* Manage Events */
+
+.manage-events-section {
+  width: 100%;
+}
+
+.manage-events-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 15px;
+}
+
+.manage-events-heading h2 {
+  color: #1e1b4b;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.manage-events-heading p {
+  color: #6b7280;
+}
+
+.manage-events-heading span {
+  background: #eeedff;
+  color: #635bff;
+  padding: 9px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.manage-events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.manage-event-card {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.manage-event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.manage-event-image {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+}
+
+.manage-event-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #eeedff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #635bff;
+}
+
+.event-image-placeholder span {
+  font-size: 35px;
+  margin-bottom: 8px;
+}
+
+.event-image-placeholder p {
+  font-size: 13px;
+}
+
+.manage-event-details {
+  padding: 18px;
+}
+
+.manage-event-details h3 {
+  color: #1e1b4b;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.manage-event-location,
+.manage-event-date {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.manage-event-footer {
+  border-top: 1px solid #eee;
+  padding-top: 14px;
+  margin-top: 14px;
+}
+
+.manage-event-footer strong {
+  color: #635bff;
+  font-size: 18px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+  .manage-events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .manage-events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .manage-events-heading {
+    align-items: flex-start;
+  }
+}
+
+.manage-event-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #eee;
+  padding-top: 14px;
+  margin-top: 14px;
+}
+
+.delete-event-btn {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.delete-event-btn:hover {
+  background: #dc2626;
+  color: white;
+}
+
+/* Event Actions */
+
+.event-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-event-btn {
+  background: #eeedff;
+  color: #635bff;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.edit-event-btn:hover {
+  background: #635bff;
+  color: white;
+}
+
+/* Edit Event Modal */
+
+.edit-event-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.edit-event-modal {
+  background: white;
+  width: 100%;
+  max-width: 550px;
+  padding: 30px;
+  border-radius: 12px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.edit-event-modal h2 {
+  color: #1e1b4b;
+  margin-bottom: 8px;
+}
+
+.edit-event-modal > p {
+  color: #6b7280;
+  margin-bottom: 22px;
+}
+
+.edit-event-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.edit-event-modal input,
+.edit-event-modal textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.edit-event-modal textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.edit-event-modal label {
+  color: #1e1b4b;
+  font-weight: 600;
+}
+
+.edit-event-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.edit-event-actions button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.edit-event-actions button[type="submit"] {
+  background: #635bff;
+  color: white;
+}
+
+.cancel-edit-btn {
+  background: #eee;
+  color: #333;
+}
+
+.edit-event-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Html5QrcodeScanner } from 'html5-qrcode'
 import AddEvent from './AddEvent'
+import ManageEvents from './ManageEvents'
 import api from '../services/api'
 
 function AdminVerification() {
@@ -196,6 +197,9 @@ function AdminVerification() {
 
         {/* Add New Event */}
         <AddEvent />
+
+        {/* Manage Existing Events */}
+        <ManageEvents />
 
       </div>
     </section>
