@@ -1639,7 +1639,9 @@ button {
 
 @media (max-width: 600px) {
   .add-event-section {
-    padding: 22px 18px;
+    padding: 20px 15px;
+    margin-top: 15px;
+    width: 100%;
   }
 
   .add-event-section h2 {
@@ -1647,12 +1649,41 @@ button {
   }
 
   .add-event-section form {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+    width: 100%;
+  }
+
+  .add-event-section input,
+  .add-event-section textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .add-event-section input[type="file"] {
+    font-size: 12px;
+    padding: 10px;
+    max-width: 100%;
   }
 
   .add-event-section textarea,
   .add-event-section button {
     grid-column: auto;
+  }
+
+  .add-event-section textarea {
+    min-height: 120px;
+  }
+
+  .add-event-section button {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .add-event-section .success-message,
+  .add-event-section .error-message {
+    overflow-wrap: anywhere;
   }
 }
