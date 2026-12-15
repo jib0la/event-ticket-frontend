@@ -35,7 +35,6 @@ const demoEvents = [
 function HomePage() {
   const [selectedEvent, setSelectedEvent] = useState(null)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [ticketQuantity, setTicketQuantity] = useState(1)
   const [showCheckout, setShowCheckout] = useState(false)
 
   const [customerDetails, setCustomerDetails] = useState({
@@ -103,13 +102,7 @@ function HomePage() {
     e.preventDefault()
     setPaymentError('')
 
-    if (ticketQuantity !== 1) {
-      setPaymentError(
-        'Multiple tickets are not supported by the payment API yet. Please select one ticket.'
-      )
-      return
-    }
-
+   
     if (!selectedEvent?._id) {
       setPaymentError('Unable to identify this event. Please try again.')
       return
@@ -317,11 +310,10 @@ function HomePage() {
                     <button
                       className="book-btn"
                       onClick={() => {
-                        setSelectedEvent(event)
-                        setTicketQuantity(1)
-                        setShowCheckout(false)
-                        setPaymentError('')
-                      }}
+                    setSelectedEvent(event)
+                    setShowCheckout(false)
+                    setPaymentError('')
+                    }}
                     >
                       Get Ticket →
                     </button>
@@ -477,46 +469,22 @@ function HomePage() {
                 </div>
 
                 <div className="ticket-quantity">
-                  <div>
-                    <h3>Select Tickets</h3>
-                    <p>Choose how many tickets you need.</p>
-                  </div>
+  <div>
+    <h3>Ticket Quantity</h3>
+    <p>One ticket per person.</p>
+  </div>
 
-                  <div className="quantity-controls">
-                    <button
-                      onClick={() =>
-                        setTicketQuantity((previous) =>
-                          Math.max(1, previous - 1)
-                        )
-                      }
-                      disabled={ticketQuantity <= 1}
-                      aria-label="Decrease ticket quantity"
-                    >
-                      −
-                    </button>
-
-                    <span>{ticketQuantity}</span>
-
-                    <button
-                      onClick={() =>
-                        setTicketQuantity((previous) =>
-                          Math.min(10, previous + 1)
-                        )
-                      }
-                      disabled={ticketQuantity >= 10}
-                      aria-label="Increase ticket quantity"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
+  <div className="quantity-controls">
+    <span>1</span>
+  </div>
+</div>
 
                 <div className="booking-total">
                   <span>Total Amount</span>
 
                   <strong>
-                    {formatPrice(selectedEvent.price * ticketQuantity)}
-                  </strong>
+  {formatPrice(selectedEvent.price)}
+</strong>
                 </div>
 
                 <button
@@ -541,13 +509,13 @@ function HomePage() {
                   <p>{formatDate(selectedEvent.date)}</p>
                   <p>{selectedEvent.location}</p>
 
-                  <div className="checkout-summary-bottom">
-                    <span>{ticketQuantity} ticket(s)</span>
+                 <div className="checkout-summary-bottom">
+  <span>1 ticket</span>
 
-                    <strong>
-                      {formatPrice(selectedEvent.price * ticketQuantity)}
-                    </strong>
-                  </div>
+  <strong>
+    {formatPrice(selectedEvent.price)}
+  </strong>
+</div>
                 </div>
 
                 <form
